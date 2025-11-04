@@ -1,20 +1,21 @@
 import React from "react";
-import Header from "../components/Header";
+import MobileFooter from "../components/MobileFooter";
 import Banner from "../components/Banner";
 import FlotingIcone from "../components/FlotingIcone";
-import Events from "../components/Events";
 import Services from "../components/Services";
-import WhyChooseUs from "../components/WhyChooseUs";
+import SearchBar from "../components/SearchBar";
 import Footer from "../components/Footer";
 function Home() {
   return (
     <div>
-      <Header />
+      <MobileFooter />
       <Banner />
+      <SearchBar />
       <FlotingIcone />
       <Services />
-      <Events />
-      <WhyChooseUs />
+
+      <br />
+      <br />
       <Footer />
     </div>
   );

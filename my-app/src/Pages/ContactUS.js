@@ -1,11 +1,11 @@
 import React from "react";
-import Header from "../components/Header";
+import MobileFooter from "../components/MobileFooter";
 import ContactForm from "../components/ContactUs";
 import Footer from "../components/Footer";
 function ContactUS() {
   return (
     <div>
-      <Header />
+      <MobileFooter />
       <ContactForm />
       <Footer />
     </div>

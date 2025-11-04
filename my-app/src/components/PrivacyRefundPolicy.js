@@ -181,7 +181,7 @@ export default function PrivacyRefundPolicy() {
                   <div className="flex items-center gap-3">
                     <Users className="w-6 h-6 text-blue-600" />
                     <h3 className="text-lg font-semibold text-gray-900">
-                       What Do We Do With Your Information?
+                      What Do We Do With Your Information?
                     </h3>
                   </div>
                   {expandedSection === "section1" ? (
@@ -380,7 +380,7 @@ export default function PrivacyRefundPolicy() {
                   <div className="flex items-center gap-3">
                     <Lock className="w-6 h-6 text-red-600" />
                     <h3 className="text-lg font-semibold text-gray-900">
-                     Security
+                      Security
                     </h3>
                   </div>
                   {expandedSection === "section6" ? (

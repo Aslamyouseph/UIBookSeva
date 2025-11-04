@@ -1,13 +1,15 @@
 import React from "react";
-import Header from "../components/Header";
+import MobileFooter from "../components/MobileFooter";
 import NotificationPage from "../components/Notifications";
 import Footer from "../components/Footer";
 
 function Notifications() {
   return (
     <div>
-      <Header />
+      <MobileFooter />
       <NotificationPage />
+      <br/>
+      
       <Footer />
     </div>
   );

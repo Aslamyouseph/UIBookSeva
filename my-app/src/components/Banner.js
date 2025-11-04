@@ -2,13 +2,13 @@ import React from "react";
 
 export default function Banner() {
   return (
-    <div className="relative w-full h-screen md:h-[600px] overflow-hidden">
+    <div className="relative w-full h-[50vh] md:h-[500px] lg:h-[600px] overflow-hidden">
       {/* Background Image with Overlay */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage:
-            "url('https://wallpaperaccess.com/full/374585.jpg')",
+          backgroundImage: "url('https://wallpaperaccess.com/full/374585.jpg')",
+          backgroundPosition: "center 40%",
         }}
       >
         {/* Dark Overlay for better text readability */}
@@ -18,29 +18,18 @@ export default function Banner() {
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center justify-center h-full px-4 sm:px-6 lg:px-8 text-center">
         <div className="max-w-4xl mx-auto">
-          {/* Main Heading */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-4 sm:mb-6 leading-tight">
-            Welcome to Divine Blessings
-          </h1>
-
-          {/* Subheading */}
-          <p className="text-lg sm:text-xl md:text-2xl text-gray-100 mb-6 sm:mb-8 max-w-2xl mx-auto leading-relaxed">
-            Experience the spiritual journey and connect with ancient wisdom.
-            Join us in celebrating traditions and finding inner peace.
-          </p>
-
           {/* Sanskrit Quote */}
-          <div className="mb-8 sm:mb-10">
-            <p className="text-xl sm:text-2xl text-orange-300 font-semibold italic mb-2">
-              "सत्यमेव जयते"
-            </p>
-            <p className="text-sm sm:text-base text-gray-200">
-              Truth Alone Triumphs
+          <div className="mb-4 sm:mb-6">
+            <p className="text-sm sm:text-base md:text-lg text-gray-200">
+              Lorem Ipsum is simply dummy text of the printing and typesetting
+              industry. Lorem Ipsum has been the industry's standard dummy text
+              ever since the 1500s, when an unknown printer took a galley of
+              type and scrambled it to make a type specimen book.
             </p>
           </div>
 
           {/* CTA Button */}
-          <button className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 sm:py-4 sm:px-12 rounded-full text-base sm:text-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-2xl">
+          <button className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-6 sm:py-3 sm:px-10 rounded-full text-sm sm:text-base transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-2xl">
             Explore More
           </button>
         </div>

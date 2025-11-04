@@ -356,6 +356,7 @@ export default function NotificationPage() {
                             <Clock className="w-4 h-4" />
                             <span>{notification.time}</span>
                           </div>
+                          
                         </div>
                       </div>
                     </div>
