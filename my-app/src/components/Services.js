@@ -1,5 +1,5 @@
 import React from "react";
-
+import { Link } from "react-router-dom";
 export default function TempleServices() {
   const services = [
     {
@@ -8,6 +8,7 @@ export default function TempleServices() {
       alt: "Temples",
       title: "Temples",
       color: "#FF6B35",
+      link: "/TempleList", // add the link here
     },
     {
       id: 2,
@@ -15,6 +16,7 @@ export default function TempleServices() {
       alt: "Seva",
       title: "Seva",
       color: "#E63946",
+      link: "/PoojaList",
     },
     {
       id: 3,
@@ -94,8 +96,9 @@ export default function TempleServices() {
         {/* Services Grid - 3 columns on mobile, 6 columns on desktop */}
         <div className="grid grid-cols-3 lg:grid-cols-6 gap-6 lg:gap-8">
           {services.map((service) => (
-            <div
+            <Link
               key={service.id}
+              to={service.link}
               className="flex flex-col items-center justify-center gap-3"
             >
               <div
@@ -110,13 +113,14 @@ export default function TempleServices() {
                   className="w-full h-full object-cover transition-transform duration-300 hover:rotate-12"
                 />
               </div>
+
               <h3
                 className="text-xs sm:text-sm lg:text-base font-semibold text-center"
                 style={{ color: service.color }}
               >
                 {service.title}
               </h3>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

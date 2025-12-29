@@ -13,7 +13,6 @@ function Home() {
       <SearchBar />
       <FlotingIcone />
       <Services />
-
       <br />
       <br />
       <Footer />

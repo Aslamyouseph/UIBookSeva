@@ -1,99 +1,71 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { Phone, User, Bell, CalendarCheck } from "lucide-react";
+import { Phone, User, Bell, CalendarCheck, X } from "lucide-react";
 
 export default function FloatingMenu() {
   const [isOpen, setIsOpen] = useState(false);
 
   const menuItems = [
     {
-      icon: <Phone className="w-5 h-5" />,
+      icon: <Phone className="w-6 h-6" />,
       label: "Contact Us",
-      color: "bg-blue-500 hover:bg-blue-600",
+      color: "bg-orange-500 hover:bg-orange-600",
       link: "/contact",
     },
     {
-      icon: <User className="w-5 h-5" />,
+      icon: <User className="w-6 h-6" />,
       label: "Sign In",
-      color: "bg-green-500 hover:bg-green-600",
+      color: "bg-orange-500 hover:bg-orange-600",
       link: "/SigninandLogin",
     },
     {
-      icon: <Bell className="w-5 h-5" />,
+      icon: <Bell className="w-6 h-6" />,
       label: "Notifications",
-      color: "bg-purple-500 hover:bg-purple-600",
-      link: "/Notifications", 
+      color: "bg-orange-500 hover:bg-orange-600",
+      link: "/Notifications",
     },
     {
-      icon: <CalendarCheck className="w-5 h-5" />,
+      icon: <CalendarCheck className="w-6 h-6" />,
       label: "My Bookings",
       color: "bg-orange-500 hover:bg-orange-600",
-      link: "/bookings", // 👈 link for My Bookings
+      link: "/bookings",
     },
   ];
 
+  const handleItemClick = (link) => {
+    console.log(`Navigating to: ${link}`);
+    // In your actual app, replace this with: navigate(link) or your router logic
+    setIsOpen(false);
+  };
+
   return (
-    <div className="fixed bottom-8 right-8 z-50 hidden lg:block">
-      <div className="relative">
-        {/* Menu Items */}
-        <div className="absolute bottom-24 right-0 flex flex-col-reverse gap-3">
-          {menuItems.map((item, index) => (
-            <div
-              key={index}
-              className={`transition-all duration-300 relative group ${
-                isOpen
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-10 pointer-events-none"
-              }`}
-              style={{
-                transitionDelay: isOpen ? `${index * 80}ms` : "0ms",
-              }}
-            >
-              {/* Tooltip */}
-              <span className="absolute right-16 top-1/2 -translate-y-1/2 bg-gray-900 text-white text-sm px-3 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
-                {item.label}
-              </span>
+    <>
+      {/* Backdrop */}
+      {isOpen && (
+        <div
+          className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 transition-opacity duration-300"
+          onClick={() => setIsOpen(false)}
+        />
+      )}
 
-              {/* Icon Button with Link */}
-              <Link
-                to={item.link}
-                className={`${item.color} text-white w-14 h-14 rounded-full flex items-center justify-center shadow-xl transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-4 focus:ring-opacity-50`}
-                title={item.label}
-              >
-                {item.icon}
-              </Link>
-            </div>
-          ))}
-        </div>
-
-        {/* Toggle Button */}
+      {/* Floating Button - Top Right */}
+      <div className="hidden md:block fixed top-8 right-8 z-50">
         <button
           onClick={() => setIsOpen(!isOpen)}
           className={`relative bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white w-16 h-16 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-4 focus:ring-orange-500 focus:ring-opacity-50 ${
-            isOpen ? "scale-90 rotate-90" : "scale-100 rotate-0"
+            isOpen ? "scale-90" : "scale-100"
           }`}
         >
-          {/* Hamburger Lines */}
+          {/* Icon */}
           <div className="relative w-6 h-6 mx-auto">
-            <span
-              className={`absolute left-0 w-full h-0.5 bg-white rounded transition-all duration-300 ${
-                isOpen
-                  ? "top-1/2 -translate-y-1/2 rotate-45"
-                  : "top-1 translate-y-0 rotate-0"
-              }`}
-            />
-            <span
-              className={`absolute left-0 top-1/2 -translate-y-1/2 w-full h-0.5 bg-white rounded transition-all duration-300 ${
-                isOpen ? "scale-0" : "scale-100"
-              }`}
-            />
-            <span
-              className={`absolute left-0 w-full h-0.5 bg-white rounded transition-all duration-300 ${
-                isOpen
-                  ? "top-1/2 -translate-y-1/2 -rotate-45"
-                  : "bottom-1 translate-y-0 rotate-0"
-              }`}
-            />
+            {isOpen ? (
+              <X className="w-6 h-6" />
+            ) : (
+              <>
+                <span className="absolute left-0 top-1 w-full h-0.5 bg-white rounded" />
+                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-0.5 bg-white rounded" />
+                <span className="absolute left-0 bottom-1 w-full h-0.5 bg-white rounded" />
+              </>
+            )}
           </div>
 
           {/* Pulse Animation when closed */}
@@ -102,6 +74,68 @@ export default function FloatingMenu() {
           )}
         </button>
       </div>
-    </div>
+
+      {/* Modal - Expands from button */}
+      <div
+        className={`fixed top-8 right-8 z-50 transition-all duration-500 ease-out ${
+          isOpen
+            ? "opacity-100 scale-100"
+            : "opacity-0 scale-0 pointer-events-none"
+        }`}
+        style={{
+          transformOrigin: "top right",
+        }}
+      >
+        <div className="bg-white rounded-2xl shadow-2xl p-8 w-80 mt-20">
+          {/* Modal Header */}
+          <div className="mb-6">
+            <h3 className="text-2xl font-bold text-gray-800">Quick Actions</h3>
+            <p className="text-gray-500 text-sm mt-1">Choose an option below</p>
+          </div>
+
+          {/* Menu Items Grid */}
+          <div className="grid grid-cols-2 gap-4">
+            {menuItems.map((item, index) => (
+              <button
+                key={index}
+                onClick={() => handleItemClick(item.link)}
+                className={`${item.color} text-white rounded-xl p-6 flex flex-col items-center justify-center gap-3 transition-all duration-300 hover:scale-105 hover:shadow-lg group`}
+                style={{
+                  animation: isOpen
+                    ? `slideIn 0.4s ease-out ${index * 0.1}s both`
+                    : "none",
+                }}
+              >
+                <div className="transform group-hover:scale-110 transition-transform duration-300">
+                  {item.icon}
+                </div>
+                <span className="text-sm font-medium text-center leading-tight">
+                  {item.label}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {/* Close hint */}
+          <div className="mt-6 text-center text-xs text-gray-400">
+            Click outside or press × to close
+          </div>
+        </div>
+      </div>
+
+      {/* Keyframe animation */}
+      <style>{`
+        @keyframes slideIn {
+          from {
+            opacity: 0;
+            transform: translateY(20px) scale(0.8);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+      `}</style>
+    </>
   );
 }
